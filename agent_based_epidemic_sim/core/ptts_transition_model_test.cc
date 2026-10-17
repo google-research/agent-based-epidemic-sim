@@ -76,9 +76,9 @@ TEST(PTTSTransitionModelTest, UpdatesTransitionModel) {
   };
   std::vector<TestCase> cases = {
       {.src = HealthState::EXPOSED,
-       .expected = {{HealthState::PRE_SYMPTOMATIC_MILD, 3 * absl::Hours(24)},
-                    {HealthState::PRE_SYMPTOMATIC_SEVERE,
-                     6 * absl::Hours(24)}}},
+       .expected = {
+           {HealthState::PRE_SYMPTOMATIC_MILD, 3 * absl::Hours(24)},
+           {HealthState::PRE_SYMPTOMATIC_SEVERE, 6 * absl::Hours(24)}}},
       {.src = HealthState::PRE_SYMPTOMATIC_MILD,
        .expected = {{HealthState::SYMPTOMATIC_MILD, 8 * absl::Hours(24)}}},
       {.src = HealthState::SYMPTOMATIC_MILD,

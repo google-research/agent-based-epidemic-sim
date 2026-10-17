@@ -217,28 +217,24 @@ TEST_F(LearningObserverTest, RecordsAllFields) {
   ON_CALL(agent, exposure_store()).WillByDefault(Return(&exposures));
   exposures.AddExposures({
       {
-          .exposure =
-              {
-                  .start_time =
-                      timestep_.start_time() - absl::Hours(24 * 2 + 8),
-                  .duration = absl::Seconds(900),
-                  .distance = 2,
-                  .infectivity = 0,
-              },
+          .exposure = {
+              .start_time = timestep_.start_time() - absl::Hours(24 * 2 + 8),
+              .duration = absl::Seconds(900),
+              .distance = 2,
+              .infectivity = 0,
+          },
           .source_uuid = 789,
       },
       {
-          .exposure =
-              {
-                  .start_time =
-                      timestep_.start_time() - absl::Hours(24 * 2 - 8),
-                  .duration = absl::Seconds(900),
-                  .distance = 6,
-                  .infectivity = 1,
-                  .symptom_factor = 1,
-                  .susceptibility = 1,
-                  .location_transmissibility = 1,
-              },
+          .exposure = {
+              .start_time = timestep_.start_time() - absl::Hours(24 * 2 - 8),
+              .duration = absl::Seconds(900),
+              .distance = 6,
+              .infectivity = 1,
+              .symptom_factor = 1,
+              .susceptibility = 1,
+              .location_transmissibility = 1,
+          },
           .source_uuid = 654,
       },
   });
