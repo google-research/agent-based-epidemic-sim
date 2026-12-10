@@ -22,6 +22,7 @@ licenses(["notice"])
 py_binary(
     name = "infectiousness_lookup_table",
     srcs = ["infectiousness_lookup_table.py"],
+    type_checking = False,
     deps = [
         requirement("absl-py"),
         requirement("jax"),
@@ -35,6 +36,7 @@ py_library(
     name = "ens_simulator",
     srcs = ["ens_simulator.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         requirement("numpy"),
         requirement("scipy"),
@@ -45,6 +47,7 @@ py_test(
     name = "ens_simulator_test",
     srcs = ["ens_simulator_test.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":ens_simulator",
         requirement("absl-py"),
@@ -56,6 +59,7 @@ py_library(
     name = "abesim_data_loader",
     srcs = ["abesim_data_loader.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//agent_based_epidemic_sim/applications/risk_learning:exposures_per_test_result_py_pb2",
         "//agent_based_epidemic_sim/core:pandemic_py_pb2",
@@ -70,6 +74,7 @@ py_test(
         "testdata/fake_data_size_30",
     ],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":abesim_data_loader",
         "//agent_based_epidemic_sim/applications/risk_learning:exposures_per_test_result_py_pb2",
