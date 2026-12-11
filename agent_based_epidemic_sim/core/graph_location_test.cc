@@ -66,11 +66,10 @@ InfectionOutcome ExpectedOutcome(int64 agent, int64 source, float infectivity,
                                  float transmissibility) {
   return {
       .agent_uuid = agent,
-      .exposure =
-          {
-              .infectivity = infectivity,
-              .location_transmissibility = transmissibility,
-          },
+      .exposure = {
+          .infectivity = infectivity,
+          .location_transmissibility = transmissibility,
+      },
       .exposure_type = InfectionOutcomeProto::CONTACT,
       .source_uuid = source,
   };

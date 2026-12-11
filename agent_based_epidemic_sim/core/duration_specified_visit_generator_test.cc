@@ -40,10 +40,9 @@ std::vector<LocationDuration> MakeLocationDurationVector(
   for (int i = 0; i < durations.size(); ++i) {
     location_duration.push_back({
         .location_uuid = i,
-        .sample_duration =
-            [&durations, i](float adjustment) {
-              return durations[i] * adjustment;
-            },
+        .sample_duration = [&durations, i](float adjustment) {
+          return durations[i] * adjustment;
+        },
     });
   }
   return location_duration;

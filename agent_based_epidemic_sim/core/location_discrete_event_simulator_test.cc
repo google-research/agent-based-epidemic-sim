@@ -150,14 +150,13 @@ TEST(LocationDiscreteEventSimulatorTest, ContactTracing) {
         {
             .other_uuid = 0,
             .other_state = HealthState::INFECTIOUS,
-            .exposure =
-                {
-                    .start_time = absl::FromUnixSeconds(400LL),
-                    .duration = kProximityTraceInterval,
-                    .proximity_trace = kCloseProximityTrace,
-                    .infectivity = 1.0f,
-                    .symptom_factor = 1.0f,
-                },
+            .exposure = {
+                .start_time = absl::FromUnixSeconds(400LL),
+                .duration = kProximityTraceInterval,
+                .proximity_trace = kCloseProximityTrace,
+                .infectivity = 1.0f,
+                .symptom_factor = 1.0f,
+            },
         },
         {
             .other_uuid = 1,

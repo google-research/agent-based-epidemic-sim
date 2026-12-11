@@ -78,17 +78,16 @@ ExposurePair TripleExposureGenerator::Generate(float location_transmissibility,
   const float distance = DrawDistance();
   const float attenuation = DistanceToAttenuation(distance);
   absl::Time start_time = std::max(visit_a.start_time, visit_b.start_time);
-  return {.host_a =
-              {
-                  .start_time = start_time,
-                  .duration = duration,
-                  .distance = distance,
-                  .attenuation = attenuation,
-                  .infectivity = visit_b.infectivity,
-                  .symptom_factor = visit_b.symptom_factor,
-                  .susceptibility = visit_a.susceptibility,
-                  .location_transmissibility = location_transmissibility,
-              },
+  return {.host_a = {
+              .start_time = start_time,
+              .duration = duration,
+              .distance = distance,
+              .attenuation = attenuation,
+              .infectivity = visit_b.infectivity,
+              .symptom_factor = visit_b.symptom_factor,
+              .susceptibility = visit_a.susceptibility,
+              .location_transmissibility = location_transmissibility,
+          },
           .host_b = {
               .start_time = start_time,
               .duration = duration,
